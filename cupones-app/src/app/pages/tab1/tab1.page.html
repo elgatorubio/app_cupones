@@ -1,0 +1,60 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title class="ion-text-center">
+      mis cupones
+    </ion-title>
+    <ion-item slot="end" lines="none" color="transparent" (click)="startCamera()">
+      <ion-icon name="camera-outline"></ion-icon>
+    </ion-item>
+  </ion-toolbar>
+</ion-header>
+
+<ion-segment [(ngModel)]="segment" value="candies">
+  <ion-segment-button value="candies">
+    <ion-label>dulces</ion-label>
+  </ion-segment-button>
+  <ion-segment-button value="drinks">
+    <ion-label>bebidas</ion-label>
+  </ion-segment-button>
+  <ion-segment-button value="meats">
+    <ion-label>carnes</ion-label>
+  </ion-segment-button>
+</ion-segment>
+
+<!-- Render del template reutilizable según el segmento -->
+<ng-container *ngIf="segment === 'candies'"
+              [ngTemplateOutlet]="couponTemplate"
+              [ngTemplateOutletContext]="{ category: 'candies' }">
+</ng-container>
+
+<ng-container *ngIf="segment === 'drinks'"
+              [ngTemplateOutlet]="couponTemplate"
+              [ngTemplateOutletContext]="{ category: 'drinks' }">
+</ng-container>
+
+<ng-container *ngIf="segment === 'meats'"
+              [ngTemplateOutlet]="couponTemplate"
+              [ngTemplateOutletContext]="{ category: 'meats' }">
+</ng-container>
+
+<!-- Template reutilizable -->
+<ng-template #couponTemplate let-category="category">
+  <ion-grid>
+    <ion-row>
+      @for (coupon of coupons | filterCouponCategory: category; track coupon.idProduct) {
+        <ion-col size="6">
+          <ion-card class="rounded"
+            [color]="coupon.active ? 'secondary' : 'light'"
+            (click)="changeActive(coupon)"
+          >
+            <ion-img [src]="coupon.img"></ion-img>
+            <ion-card-header class="ion-text-center">
+              <ion-card-subtitle>{{ coupon.name }}</ion-card-subtitle>
+              <ion-card-title>{{ coupon.discount }}</ion-card-title>
+            </ion-card-header>
+          </ion-card>
+        </ion-col>
+      }
+    </ion-row>
+  </ion-grid>
+</ng-template>
